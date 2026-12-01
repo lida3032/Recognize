@@ -1,0 +1,103 @@
+<html style="margin:0;padding:0;">
+<div style="background-color:transparent;box-sizing:border-box;font-family:'Roboto','PingFang SC','Segoe UI',Arial,sans-serif;color:#1A1B1C;padding:2px 0 6px;">
+
+  <div style="font-size:13px;line-height:1.6;color:#5B6270;margin-bottom:14px;">
+    结论：<span style="color:#1A1B1C;font-weight:600;">现在没有任何一个子文件夹能单独跑。</span>
+    正向链路是 cmd → <span style="background:rgba(155,187,244,0.22);padding:1px 5px;border-radius:4px;">..\scripts\start-all.ps1</span> → jar + electron，三处缺一不可。
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:14px;">
+
+    <div style="flex:1 1 330px;min-width:0;padding:12px 14px;border-radius:12px;background:rgba(155,187,244,0.10);border:1px solid rgba(0,0,0,0.07);box-sizing:border-box;">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px;">
+        <span style="width:9px;height:9px;border-radius:2px;background:#5B82C9;flex:0 0 auto;"></span>
+        <span style="font-size:13px;font-weight:600;">要带走的三项</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+
+        <div style="padding:8px 10px;border-radius:8px;background:#FFFFFF;box-sizing:border-box;">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;">
+            <span style="font-size:12.5px;font-weight:600;">desktop\</span>
+            <span style="font-size:11.5px;color:#6B7280;">≈ 258 MB</span>
+          </div>
+          <div style="font-size:11.5px;color:#6B7280;line-height:1.55;margin-top:2px;">壳本体：node_modules\electron 256.3 MB + renderer\dist 1.2 MB + main / overlay / resources + 启动 cmd。主进程只引用自身 services，不跨出本目录。</div>
+        </div>
+
+        <div style="padding:8px 10px;border-radius:8px;background:#FFFFFF;box-sizing:border-box;">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;">
+            <span style="font-size:12.5px;font-weight:600;">backend\target\*.jar</span>
+            <span style="font-size:11.5px;color:#6B7280;">155.1 MB</span>
+          </div>
+          <div style="font-size:11.5px;color:#6B7280;line-height:1.55;margin-top:2px;">后端全部逻辑 + OpenCV native + OCR 模型（rapidocr-onnx-models 26.7 MB 已打进 BOOT-INF\lib），不依赖外部 models 目录。</div>
+        </div>
+
+        <div style="padding:8px 10px;border-radius:8px;background:#FFFFFF;box-sizing:border-box;">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;">
+            <span style="font-size:12.5px;font-weight:600;">scripts\start-all.ps1</span>
+            <span style="font-size:11.5px;color:#6B7280;">2.2 KB</span>
+          </div>
+          <div style="font-size:11.5px;color:#6B7280;line-height:1.55;margin-top:2px;">必须与 desktop、backend 同级：它用自身父目录拼后两者路径，并且硬编码 JDK 17 绝对路径。</div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:9px;padding:7px 9px;border-radius:8px;background:rgba(250,173,20,0.14);font-size:11.5px;line-height:1.55;color:#7A5A00;">
+        外部前置：本机 JDK 17 绝对路径（脚本写死 <span style="word-break:break-all;">…\Microsoft\jdk-17.0.10.7-hotspot</span>）。换机器不改路径就起不来。
+      </div>
+    </div>
+
+    <div style="flex:1 1 300px;min-width:0;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,0.025);border:1px solid rgba(0,0,0,0.07);box-sizing:border-box;">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px;">
+        <span style="width:9px;height:9px;border-radius:2px;background:#C9CDD4;flex:0 0 auto;"></span>
+        <span style="font-size:13px;font-weight:600;">拷走时不必带的</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:#5B6270;line-height:1.55;">
+        <div><span style="font-weight:600;color:#1A1B1C;">backend\src</span> — 源码，跑起来用不到</div>
+        <div><span style="font-weight:600;color:#1A1B1C;">backend\img-test</span> — 我自测用的合成图</div>
+        <div><span style="font-weight:600;color:#1A1B1C;">快照\实现001</span> — 版本凭据，193.7 KB</div>
+        <div><span style="font-weight:600;color:#1A1B1C;">9 份 md</span> — 立项/需求卡/架构等文档</div>
+        <div><span style="font-weight:600;color:#1A1B1C;">desktop\probe*.png 等</span> — 调试截图与 app.log</div>
+      </div>
+
+      <div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(0,0,0,0.08);font-size:11.5px;color:#6B7280;line-height:1.6;">
+        这三项合起来 ≈ 413 MB。若把 <span style="color:#1A1B1C;">README、配置、备份</span> 也算进去，也是这个量级 —— 体积几乎全在 electron 与 jar 里。
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,0.025);border:1px solid rgba(0,0,0,0.08);box-sizing:border-box;">
+    <div style="font-size:13px;font-weight:600;margin-bottom:9px;">只拿其中一个会怎样</div>
+
+    <div style="display:flex;flex-direction:column;gap:0;">
+
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(0,0,0,0.06);">
+        <span style="flex:0 0 96px;font-size:12px;font-weight:600;">只有 desktop\</span>
+        <span style="flex:1 1 auto;min-width:0;font-size:11.5px;line-height:1.55;color:#5B6270;">托盘、Ctrl+1 框选、设置页都能起（截图与覆盖层在主进程里），但识别必失败 —— 没有 8080，<span style="color:#8A6100;">界面能开、功能不能用</span>。</span>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(0,0,0,0.06);">
+        <span style="flex:0 0 96px;font-size:12px;font-weight:600;">只有 backend\</span>
+        <span style="flex:1 1 auto;min-width:0;font-size:11.5px;line-height:1.55;color:#5B6270;">一个 jar 和一堆源码，没有热键、没有屏幕、没有入口，等于零。<span style="color:#8A6100;">不可用</span>。</span>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;">
+        <span style="flex:0 0 96px;font-size:12px;font-weight:600;">只有 scripts\</span>
+        <span style="flex:1 1 auto;min-width:0;font-size:11.5px;line-height:1.55;color:#5B6270;">脚本找不到 jar 与 electron，第一行就 throw。2 KB 的空壳。<span style="color:#8A6100;">不可用</span>。</span>
+      </div>
+
+    </div>
+
+    <div style="margin-top:10px;padding:8px 10px;border-radius:8px;background:rgba(82,196,26,0.12);font-size:11.5px;line-height:1.6;color:#356B12;">
+      三项齐 + 本机 JDK 17 = 双击 desktop\启动-我在识别.cmd 即可完整跑通（后端 8080 起来后再拉 electron）。
+    </div>
+  </div>
+
+  <div style="font-size:11.5px;color:#8090A6;margin-top:10px;line-height:1.55;">
+    依据：<span style="word-break:break-all;">desktop\启动-我在识别.cmd</span> 指向 <span style="word-break:break-all;">..\scripts\start-all.ps1</span>；后者拼 <span style="word-break:break-all;">$root\backend\target\shibie-backend-0.0.1-SNAPSHOT.jar</span> 与 <span style="word-break:break-all;">$root\desktop\node_modules\electron\dist\electron.exe</span>。jar 内已含 OCR 模型，无外部资源依赖。
+  </div>
+
+</div>
+</html>

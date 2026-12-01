@@ -1,0 +1,159 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  cursor: crosshair;
+  user-select: none;
+}
+
+/* 背景图按屏幕 DIP 尺寸 1:1 显示，不做拉伸，避免框选位置和看到的字错位 */
+#shot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: block;
+}
+
+#mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+#sel {
+  position: fixed;
+  display: none;
+  border: 1px solid #4aa3ff;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.35);
+}
+
+#hits {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hit {
+  position: absolute;
+  border: 2px solid var(--hit-color, #ff3b3b);
+  border-radius: 2px;
+  background: var(--hit-bg, rgba(255, 59, 59, 0.12));
+}
+
+#hint {
+  position: fixed;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: rgba(20, 20, 20, 0.88);
+  color: #eee;
+  font: 13px/1.4 "Microsoft YaHei", "Segoe UI", sans-serif;
+  white-space: nowrap;
+}
+
+#panel {
+  position: fixed;
+  right: 20px;
+  bottom: 60px;
+  border: 1px solid #4aa3ff;
+  z-index: 9999;
+  width: 360px;
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background: rgba(5, 6, 8, 0.97);
+  color: #eaeaea;
+  font: 13px/1.5 "Microsoft YaHei", "Segoe UI", sans-serif;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  cursor: default;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.p-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #3a3f46;
+}
+
+#p-title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.p-head button {
+  border: 0;
+  border-radius: 4px;
+  padding: 4px 8px;
+  background: #3a6ff7;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.p-head button:hover {
+  background: #4d7ffa;
+}
+
+#p-list {
+  list-style: none;
+  padding: 6px;
+  overflow: auto;
+}
+
+#p-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#p-list li .dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+#p-list li .txt {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#p-list li .badge {
+  flex: none;
+  font-size: 11px;
+  opacity: 0.9;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#p-list li:hover {
+  background: #2f333b;
+}
+
+.err {
+  color: #ff8a8a;
+}

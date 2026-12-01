@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>我在识别 · 框选</title>
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+  <img id="shot" alt="" />
+  <div id="mask"></div>
+  <div id="sel"></div>
+  <div id="hits"></div>
+  <div id="hint">拖动鼠标框选要识别的区域 · Esc 退出</div>
+
+  <div id="panel" class="hidden">
+    <div class="p-head">
+      <span id="p-title">识别中…</span>
+      <button id="p-copy">复制全部</button>
+      <button id="p-close">关闭</button>
+    </div>
+    <ul id="p-list"></ul>
+  </div>
+
+  <script src="overlay.js"></script>
+</body>
+</html>

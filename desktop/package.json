@@ -1,0 +1,15 @@
+{
+  "name": "wozai-shibie-desktop",
+  "version": "0.0.1",
+  "private": true,
+  "description": "我在识别 · 桌面端：Ctrl+1 框选屏幕 → 离线 OCR 标注命中",
+  "main": "main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "open:settings": "electron . --open-settings",
+    "build:settings": "cd renderer && npm run build"
+  },
+  "devDependencies": {
+    "electron": "28.3.3"
+  }
+}
